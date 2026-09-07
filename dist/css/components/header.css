@@ -124,6 +124,9 @@
   position: relative;
   z-index: 2;
 }
+.header__menu li > a b {
+  font-weight: 600;
+}
 .header__menu li:hover > .sub-menu {
   opacity: 1;
   visibility: visible;
@@ -317,6 +320,9 @@ header.open-popup .menu__popup {
   font-size: 1.6rem;
   color: #454545;
   display: block;
+}
+.menu__popup nav li a b {
+  font-weight: 600;
 }
 .menu__popup nav li a.has-icon {
   display: -webkit-box;

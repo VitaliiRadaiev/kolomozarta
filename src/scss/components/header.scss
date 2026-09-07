@@ -129,6 +129,10 @@
         @include minw($pc) {
           padding: 18px 14px;
         }
+
+        & b {
+          font-weight: 600;
+        }
       }
 
       &:hover>.sub-menu {
@@ -334,6 +338,10 @@ header {
         font-size: 1.6rem;
         color: $text;
         display: block;
+
+        & b {
+          font-weight: 600;
+        }
       }
 
       a.has-icon {

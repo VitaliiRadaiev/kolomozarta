@@ -117,11 +117,30 @@
 .order__form-wrapper {
   position: fixed;
   width: 100%;
+  height: 100%;
+  -webkit-backdrop-filter: blur(4px);
+          backdrop-filter: blur(4px);
+  background: rgba(0, 4, 21, 0.6);
+  z-index: 51;
   top: 0;
   left: 0;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.2);
-  z-index: 5;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  white-space: normal;
+  outline: none;
+  -webkit-overflow-scrolling: touch;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-transform: translateZ(0);
+  -ms-scroll-chaining: none;
+      overscroll-behavior: contain;
+  -webkit-transition: opacity 0.4s ease, visibility 0.4s ease;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  overflow: auto;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -131,10 +150,7 @@
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
-  -webkit-transition: all 0.3s ease-in;
-  transition: all 0.3s ease-in;
-  opacity: 0;
-  visibility: hidden;
+  padding: 16px;
 }
 .order__form-wrapper.active {
   opacity: 1;
