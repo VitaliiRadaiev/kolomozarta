@@ -136,3 +136,24 @@ function get_space_top($value)
 {
     return 'style="--space-top:' . ((int) $value) . 'px;"';
 }
+
+/**
+ * Рендерить форму Contact Form 7.
+ *
+ * $form_id — ID поста форми (ACF post_object з налаштувань теми). Якщо не задано
+ * або форму не знайдено, використовується $fallback_shortcode: CF7 шукає форму
+ * спочатку за hash з `id`, потім за `title` — тож на іншому оточенні (прод),
+ * де hash інший, форма знайдеться за назвою.
+ */
+function get_cf7_form($form_id, $fallback_shortcode = '')
+{
+    if (check($form_id) && function_exists('wpcf7_contact_form')) {
+        $form = wpcf7_contact_form((int) $form_id);
+
+        if ($form) {
+            return do_shortcode($form->shortcode());
+        }
+    }
+
+    return check($fallback_shortcode) ? do_shortcode($fallback_shortcode) : '';
+}

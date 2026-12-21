@@ -130,9 +130,9 @@ $(document).ready(function () {
 
         $(".order__form-title").text(title);
         $(".order__form-price").text(`${subtitle || ""} ${price} `);
-        $('.order__form-wrap input[name="product-name"]').val(title);
-        $('.order__form-wrap input[name="product-subname"]').val(subtitle);
-        $('.order__form-wrap input[name="product-price"]').val(price);
+        orderPopup.find('input[name="product-name"]').val(title);
+        orderPopup.find('input[name="product-subname"]').val(subtitle);
+        orderPopup.find('input[name="product-price"]').val(price);
 
         document.documentElement.style.setProperty(
             "padding-right",

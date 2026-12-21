@@ -1202,6 +1202,82 @@
                     "rows": 2,
                     "placeholder": "",
                     "new_lines": "br"
+                },
+                {
+                    "key": "field_6b4a2c1e8d3f1",
+                    "label": "Форма",
+                    "name": "form",
+                    "aria-label": "",
+                    "type": "post_object",
+                    "instructions": "Форма Contact Form 7 для попапу. Якщо не обрано — використовується форма з назвою «Контактна форма».",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "post_type": [
+                        "wpcf7_contact_form"
+                    ],
+                    "post_status": [
+                        "publish"
+                    ],
+                    "taxonomy": "",
+                    "return_format": "id",
+                    "multiple": 0,
+                    "allow_null": 1,
+                    "allow_in_bindings": 0,
+                    "bidirectional": 0,
+                    "ui": 1,
+                    "bidirectional_target": []
+                }
+            ]
+        },
+        {
+            "key": "field_6b4a2c1e8d3f2",
+            "label": "Попап \"Форма замовлення\"",
+            "name": "popup_order",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_6b4a2c1e8d3f3",
+                    "label": "Форма",
+                    "name": "form",
+                    "aria-label": "",
+                    "type": "post_object",
+                    "instructions": "Форма Contact Form 7 для замовлення товару. Якщо не обрано — використовується форма з назвою «Форма замовлення».",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "post_type": [
+                        "wpcf7_contact_form"
+                    ],
+                    "post_status": [
+                        "publish"
+                    ],
+                    "taxonomy": "",
+                    "return_format": "id",
+                    "multiple": 0,
+                    "allow_null": 1,
+                    "allow_in_bindings": 0,
+                    "bidirectional": 0,
+                    "ui": 1,
+                    "bidirectional_target": []
                 }
             ]
         }
@@ -1224,5 +1300,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1788800387
+    "modified": 1797863835
 }

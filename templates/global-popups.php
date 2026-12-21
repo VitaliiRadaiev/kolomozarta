@@ -6,6 +6,7 @@ wp_enqueue_script('popup_js', get_theme_file_uri('./dist/js/libs/popup.js'), arr
 
 
 $popup_contact_us = get_field('popup_contact_us', 'option');
+$popup_order = get_field('popup_order', 'option');
 ?>
 
 
@@ -14,7 +15,7 @@ $popup_contact_us = get_field('popup_contact_us', 'option');
         <span class="order__form-title"></span>
         <span class="order__form-price"></span>
 
-        <?= do_shortcode('[contact-form-7 id="d281f51" title="Контактна форма"]') ?>
+        <?= get_cf7_form($popup_order['form'] ?? null, '[contact-form-7 id="d281f51" title="Форма замовлення"]') ?>
     </div>
 </div>
 
@@ -47,7 +48,7 @@ $popup_contact_us = get_field('popup_contact_us', 'option');
                     </div>
                 <?php endif; ?>
 
-                <?= do_shortcode('[contact-form-7 id="d281f51" title="Контактна форма"]') ?>
+                <?= get_cf7_form($popup_contact_us['form'] ?? null, '[contact-form-7 id="7340749" title="Контактна форма"]') ?>
             </div>
         </div>
     </div>
