@@ -5,6 +5,7 @@ include_once 'functions-parts/_post-type-registration.php';
 include_once 'functions-parts/_taxonomies-registration.php';
 include_once 'functions-parts/_custom-functions.php';
 include_once 'functions-parts/custom-buttons-tinymce.php';
+include_once 'functions-parts/_telegram-notifications.php';
 
 add_action('after_setup_theme', function () {
     if (!current_user_can('administrator')) {

@@ -8,7 +8,7 @@ WordPress theme "Коло Моцарта" (music school / paid video-lesson site
 
 Repo root = the theme directory (`wp-content/themes/kolo-mozarta`), inside a Local/LocalWP install. Local site URL: `http://kolomozarta.local/`.
 
-Depends on plugins that are **not** in this repo: ACF Pro (Advanced Custom Fields), Contact Form 7, Presto Player, `wp_google_login`, Members (uses `_members_access_role` post meta), Rank Math.
+Depends on plugins that are **not** in this repo: ACF Pro (Advanced Custom Fields), Contact Form 7, Flamingo (stores CF7 submissions; required for Telegram notifications), Presto Player, `wp_google_login`, Members (uses `_members_access_role` post meta), Rank Math.
 
 ## Commands
 
@@ -92,6 +92,10 @@ Non-administrators get no admin bar and are redirected out of `/wp-admin` ([func
 ### REST / AJAX
 
 Custom namespace `site-core/v1`. Currently one route, `interesting-list` (registered in [functions.php](functions.php)), which paginates the `block_interesting` list server-side and returns pre-rendered HTML. Front end calls it through the `Fetch()` + `buildApiPath()` helpers in [src/js/main.js](src/js/main.js), which hardcode the `/wp-json/site-core/v1` prefix.
+
+### Telegram notifications
+
+[functions-parts/_telegram-notifications.php](functions-parts/_telegram-notifications.php) hooks `flamingo_add_inbound` (spam already flagged by CF7 at that point; spam is skipped), renders the form's CF7 "Mail" subject + body via `wpcf7_mail_replace_tags()` and posts it to a Telegram group topic. Credentials are constants in `wp-config.php` (outside the repo, add them per environment): `KM_TG_BOT_TOKEN`, `KM_TG_CHAT_ID` (`-100…`), optional `KM_TG_THREAD_ID`. Without them nothing is sent; failures are only `error_log`ged so a form submission never breaks.
 
 ### JS
 
